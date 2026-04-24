@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Code Editor</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0f0f1a, #1a1a2e);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    select {
+      margin: 10px;
+      padding: 5px;
+      background: #333;
+      color: white;
+      border: none;
+    }
+
+    textarea {
+      width: 60%;
+      height: 120px;
+      margin: 10px auto;
+      display: block;
+      background: #444;
+      color: white;
+      border: 1px solid #777;
+      padding: 10px;
+      resize: vertical;
+    }
+
+    #inputBox {
+      height: 80px;
+    }
+
+    button {
+      padding: 8px 20px;
+      background: #666;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #888;
+    }
+
+    .output-box {
+      width: 60%;
+      height: 80px;
+      background: #222;
+      margin: 20px auto;
+      padding: 10px;
+      text-align: left;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Online Code Editor</h1>
+
+  <select id="language">
+    <option>Python</option>
+    <option>JavaScript</option>
+    <option>C++</option>
+  </select>
+
+  <textarea id="code" placeholder="Write your code..."></textarea>
+
+  <textarea id="inputBox" placeholder="Enter input..."></textarea>
+
+  <button onclick="runCode()">Run</button>
+
+  <h2>Output:</h2>
+
+  <div class="output-box" id="output"></div>
+
+  <script>
+    function runCode() {
+      const code = document.getElementById("code").value;
+      const output = document.getElementById("output");
+
+      try {
+        // Only works for JavaScript
+        let result = eval(code);
+        output.innerText = result !== undefined ? result : "Code executed";
+      } catch (err) {
+        output.innerText = "Error: " + err.message;
+      }
+    }
+  </script>
+
+</body>
+</html>
